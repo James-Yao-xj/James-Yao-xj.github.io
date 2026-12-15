@@ -1,0 +1,6 @@
+<nav class="profile-links" aria-label="联系方式">
+  {% if author.email %}<a href="mailto:{{ author.email }}">邮箱 <span aria-hidden="true">↗</span></a>{% endif %}
+  {% if author.github %}<a href="https://github.com/{{ author.github }}">GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+  {% if author.youtube %}<a href="https://www.youtube.com/@{{ author.youtube }}">YouTube</a>{% endif %}
+  {% if author.zhihu %}<a href="https://www.zhihu.com/people/{{ author.zhihu }}">知乎</a>{% endif %}
+</nav>

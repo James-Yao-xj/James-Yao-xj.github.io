@@ -24,6 +24,7 @@
     const text = normalize(source);
     const row = phrases.get(text);
     if (row) return row[languages.indexOf(language)];
+    if (text.startsWith('Share on ')) return translate('Share on') + ' ' + text.slice(9);
     const count = text.match(/^(\d+) (门课程|篇笔记)$/);
     if (count) return translate(`{n} ${count[2]}`).replace('{n}', count[1]);
     const lecture = text.match(/^第\s*(\d+|[一二三四五六七八九十]+)\s*讲[：:]\s*(.+)$/);
@@ -48,8 +49,9 @@
 
   /** Include only interface text when a note contains untranslated content. */
   function isInterface(element) {
+    if (element === selector) return true;
     if (element.closest('script, style, svg, code, pre, select')) return false;
-    if (element.closest('[data-original-language]') && !element.closest('.src, .next')) return false;
+    if (element.closest('[data-original-language]') && !element.closest('.next')) return false;
     if (element.closest('.course-note')) {
       return Boolean(element.closest('.note-breadcrumb, .course-note > nav, .note-toc > summary, .note-pagination, .note-source'));
     }
@@ -73,7 +75,7 @@
   const originalTitle = document.title;
 
   /** Apply a supported locale and keep it for the next page visit. */
-  function apply(next) {
+  function apply(next, persist = false) {
     language = next;
     root.lang = language;
     root.dir = language === 'ar' ? 'rtl' : 'ltr';
@@ -84,7 +86,13 @@
     });
     attributes.forEach(([element, name, source]) => element.setAttribute(name, translate(source)));
     document.title = originalTitle.split(/( - | \| )/).map(translate).join('');
-    try { localStorage.setItem('site-language', language); } catch (_) { /* Keep this page usable without storage. */ }
+    document.querySelectorAll('[data-original-language] .next').forEach(nav => {
+      nav.lang = language;
+      nav.dir = root.dir;
+    });
+    if (persist) {
+      try { localStorage.setItem('site-language', language); } catch (_) { /* Use this page only. */ }
+    }
     document.dispatchEvent(new CustomEvent('site:language', { detail: { language } }));
   }
 
@@ -92,12 +100,18 @@
   let saved;
   try { saved = localStorage.getItem('site-language'); } catch (_) { /* Use the default locale. */ }
   const requested = new URLSearchParams(location.search).get('lang');
-  apply(languages.includes(requested) ? requested : languages.includes(saved) ? saved : 'zh-Hans');
+  if (languages.includes(requested)) apply(requested, true);
+  else apply(languages.includes(saved) ? saved : 'zh-Hans');
+  window.addEventListener('storage', event => {
+    if (event.key === 'site-language' || event.key === null) {
+      apply(languages.includes(event.newValue) ? event.newValue : 'zh-Hans');
+    }
+  });
   selector.addEventListener('change', () => {
     // Remove a shared language hint after the visitor makes a new choice.
     const url = new URL(location.href);
     url.searchParams.delete('lang');
-    history.replaceState(null, '', url);
-    apply(selector.value);
+    history.replaceState(history.state, '', url);
+    apply(selector.value, true);
   });
 })();

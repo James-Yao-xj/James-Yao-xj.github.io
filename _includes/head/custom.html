@@ -2,7 +2,8 @@
 
 <!-- start custom head snippets -->
 <script>
-  const savedTheme = localStorage.getItem('theme');
+  let savedTheme;
+  try { savedTheme = localStorage.getItem('theme'); } catch (_) { /* Use system colors. */ }
   if (savedTheme === 'dark' || (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.dataset.theme = 'dark';
   }
@@ -10,8 +11,10 @@
 <link rel="stylesheet" href="{{ base_path }}/assets/css/interface.css"/>
 <link rel="stylesheet" href="{{ base_path }}/assets/css/language-control.css"/>
 
-<!-- Support for Academicons -->
-<link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
+{% if page.share or page.read_time or page.date and page.collection != 'news' %}
+<link rel="stylesheet" href="{{ base_path }}/assets/css/icons.css"/>
+{% endif %}
+{% if page.academicons %}<link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>{% endif %}
 
 {% if page.course_note %}
 <link rel="stylesheet" href="{{ base_path }}/assets/css/course-notes.css"/>

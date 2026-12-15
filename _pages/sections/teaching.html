@@ -3,12 +3,14 @@ layout: archive
 title: "Teaching"
 permalink: /teaching/
 author_profile: true
+excerpt: "高等数学 C 小班课课程主页入口。"
 ---
 
 <div class="teaching-list">
   {% for course in site.data.teaching %}
   <a class="teaching-card" href="{{ course.url }}">
-    <h2>{{ course.title }}</h2>
+    <h2>{{ course.title | escape }}</h2>
+    <span class="text-action">进入课程主页 <span aria-hidden="true">↗</span></span>
   </a>
   {% endfor %}
 </div>

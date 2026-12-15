@@ -3,15 +3,17 @@ layout: cv-layout
 title: "CV"
 permalink: /cv/
 lang: zh
+excerpt: "姚行健的教育背景、项目经历、荣誉与技能，附中英文简历 PDF。"
 redirect_from:
   - /resume
 ---
 
 <article class="resume" data-resume>
-  <div class="resume-toolbar" aria-label="Resume tools">
+  <div class="resume-toolbar" role="group" aria-label="Resume tools">
     <div class="resume-actions">
       <a class="resume-action" href="https://github.com/James-Yao-xj/MyCV/raw/main/ChineseResume/resume.pdf">中文 PDF</a>
-      <a class="resume-action" href="https://github.com/James-Yao-xj/MyCV/raw/main/EnglishResume/resume.pdf">English PDF</a><button class="resume-action" type="button" data-print-button>打印</button>
+      <a class="resume-action" href="https://github.com/James-Yao-xj/MyCV/raw/main/EnglishResume/resume.pdf">English PDF</a>
+      <button class="resume-action" type="button" data-print-button>打印</button>
     </div>
   </div>
 
@@ -26,6 +28,14 @@ redirect_from:
         <a href="mailto:2500013214@stu.pku.edu.cn">2500013214@stu.pku.edu.cn</a>
       </address>
     </header>
+
+    <nav class="resume-jumps" aria-label="简历目录">
+      <a href="#en-education">Education</a>
+      <a href="#en-projects">Selected Projects</a>
+      <a href="#en-awards">Honors &amp; Awards</a>
+      <a href="#en-skills">Skills</a>
+      <a href="#en-activities">Leadership &amp; Activities</a>
+    </nav>
 
     <div>
       <section class="resume-section" aria-labelledby="en-education">

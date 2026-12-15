@@ -41,8 +41,8 @@ excerpt: "在列表中显示的简短介绍。"
 ## 更新项目、论文与教学
 
 - **项目：** 在 `_data/projects.yml` 增加条目。`id` 用不重复的英文短名。公开仓库填写 `repository_public: true` 和 `repository: "https://github.com/..."`；私有项目保持 `repository_public: false`。`homepage` 可选。
-- **论文：** 参考 `_publications/` 的现有条目新建 Markdown。`title`、`date`、`excerpt`、`permalink` 分别控制标题、顺序、摘要和链接。PDF 放在 `files/`，`paperurl` 指向 `/files/文件名.pdf`。
-- **教学：** 参考 `_teaching/` 的现有条目。保留 `title`、`date`、`permalink`，需要时填写 `type`、`venue` 和 `location`。
+- **论文：** 参考 `_publications/` 的现有条目新建 Markdown。`title`、`date`、`excerpt`、`permalink` 分别控制标题、顺序、摘要和链接。PDF 放在 `files/`，`paperurl` 指向 `/files/文件名.pdf`。用 `venue` 标明课程、竞赛或发表出处，`citation` 保留署名和年份，`paper_size` 可选。仅在有独立课件时填写 `slidesurl`。
+- **教学：** 在 `_data/teaching.yml` 增加课程名称 `title` 和课程主页地址 `url`。
 
 ## 修改页面、导航与外观
 
@@ -70,9 +70,28 @@ excerpt: "在列表中显示的简短介绍。"
 
 读者留言尚未启用。仓库已开启 GitHub Discussions；启用前需给仓库安装 [giscus GitHub App](https://github.com/apps/giscus)，再把 `_config.yml` 的 `reader_comments.enabled` 改为 `true`。SchoolNote、News 详情和博客正文末尾会按页面路径分别展示留言。
 
+## 更新目录与分享摘要
+
+- 课程和章节搜索从 `_data/course_notes.json` 生成。更新笔记后，先按[课程笔记更新指南](COURSE_NOTES.md)重新导出，再搜索一个课程名和一个章节关键词，检查结果与清除按钮。搜索仅匹配课程和章节信息，不索引正文。
+- 自学专题 HTML 需要保留文件开头的 `layout: null`、`permalink` 和 `title`，并通过 Jekyll 预览。新页面请给出独立网址，避免旧的 `.html` 链接失效。
+- 普通页面可填写 `description` 或 `excerpt`。动态使用 `summary` 和首张照片，自学专题取 `.lede` 导语，课程笔记从目录或开头段落生成摘要。分享卡片的默认图片由 `_config.yml` 中的 `og_image` 控制，文件放在 `images/`。
+- 新文章需要浏览器渲染 TeX 公式或 Mermaid 图时，在页面头部按需添加 `mathjax: true` 或 `mermaid: true`。现有 Typst 公式已导出为 SVG，不需要这两个选项。
+
 ## 发布前检查
 
-1. 运行 `bundle exec jekyll build`，确认没有构建错误。
+1. 执行[本地回归检查](../README.md#本地回归检查)，确认构建成功且站内链接可用。
 2. 打开修改的页面，检查标题、日期、图片、链接和手机宽度下的排版。
 3. 若改了界面或介绍文字，切换五种语言检查；若改了笔记，按[课程笔记更新指南](COURSE_NOTES.md)核对公式与目录。
 4. 推送到 `main` 后，在 GitHub **Actions** 页面确认 Pages 构建成功，再打开线上页面复查。
+
+## 更新首页照片和头像
+
+首页从 `_pages/site/home.md` 读取照片，其他页面的头像从 `_includes/author-profile.html` 读取。更换原图后，记得同时更新 WebP 文件，否则支持 WebP 的浏览器仍会显示旧照片。用安装了 WebP 编码器的 ImageMagick 可在仓库根目录执行以下命令。
+
+```sh
+magick images/HomePage.png -auto-orient -resize 480x -quality 84 images/HomePage-480.webp
+magick images/HomePage.png -auto-orient -resize 960x -quality 84 images/HomePage-960.webp
+magick images/Profile.png -auto-orient -resize 192x -quality 84 images/Profile-192.webp
+```
+
+更换照片时，在首页同步修改原图宽高、图片描述和 `assets/js/site-translations.js` 中对应的译文。手机和桌面均按 4:5 裁切展示首页照片。

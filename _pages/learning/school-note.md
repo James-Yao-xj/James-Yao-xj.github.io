@@ -1,8 +1,10 @@
 ---
+description: "按学期浏览北京大学课程笔记，也可以按课程名、章节名或关键词搜索。"
 layout: single
 title: "SchoolNote"
 permalink: /learning/school-note/
 author_profile: true
+note_search: true
 ---
 
 [← 返回 Learning]({{ site.baseurl }}/learning/)

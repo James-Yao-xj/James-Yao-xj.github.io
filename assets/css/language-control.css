@@ -19,7 +19,18 @@
 .study-toolbar .language-select { margin-inline-start: auto; }
 .study-toolbar a { font-size: 14px; }
 .study-toolbar select { width: auto; }
-html[dir="rtl"] [data-original-language] .src,
-html[dir="rtl"] [data-original-language] .next { direction: rtl; }
 @media (max-width: 639px) { .study-toolbar { padding: 0 16px; } }
 @media print { .study-toolbar { display: none; } }
+
+.study-toolbar button {
+  background: transparent;
+  color: var(--link);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  font: 14px/1.4 var(--sans);
+  cursor: pointer;
+}
+.study-toolbar button:hover { background: var(--accent-soft); }
+.study-toolbar :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }

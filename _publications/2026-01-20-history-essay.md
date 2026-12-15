@@ -5,9 +5,9 @@ category: manuscripts
 permalink: /publication/2026-01-20-history-essay
 excerpt: 'This is the final essay of my French History course, discussing the Vichy Regime and the resistance of France in 1940-45.'
 date: 2026-01-20
-venue: 'No Official Journal'
-slidesurl: 'https://james-yao-xj.github.io/files/ResistanceInShadesOfGrey.pdf'
-paperurl: 'https://james-yao-xj.github.io/files/ResistanceInShadesOfGrey.pdf'
+venue: 'French history course essay'
+paper_size: "284 KB"
+paperurl: '/files/ResistanceInShadesOfGrey.pdf'
 citation: 'Xingjian Yao. (2026).'
 ---
 

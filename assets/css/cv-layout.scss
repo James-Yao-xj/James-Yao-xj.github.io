@@ -51,6 +51,7 @@ body {
   font-family: var(--font-cv-body);
 }
 .resume-actions {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: var(--space-cv-2);
@@ -431,4 +432,22 @@ body {
   .resume-action {
     transition: none;
   }
+}
+
+.resume-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  padding-block: 8px;
+  border-block: 1px solid var(--color-cv-rule);
+}
+.resume-jumps a {
+  padding-block: 8px;
+  color: var(--color-cv-navy);
+  font-size: var(--text-cv-sm);
+  font-weight: 600;
+}
+@media print {
+  .resume-jumps { display: none; }
 }

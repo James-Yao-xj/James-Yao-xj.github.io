@@ -1,8 +1,10 @@
 ---
+description: "按课程查找课堂笔记、公式推导与代码，或浏览课外自主学习专题。"
 layout: single
 title: "Learning"
 permalink: /learning/
 author_profile: true
+note_search: true
 redirect_from:
   - /coursenote/
 ---

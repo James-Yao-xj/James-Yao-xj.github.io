@@ -3,34 +3,18 @@ layout: archive
 title: "Publications"
 permalink: /publications/
 author_profile: true
+excerpt: "姚行健的课程论文与竞赛论文，附内容简介和 PDF 全文。"
 ---
 
 {% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+  <a href="{{ site.author.googlescholar }}">Google Scholar</a>
 {% endif %}
-
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+{% assign works = site.publications | sort: 'date' | reverse %}
+{% for post in works %}
+  <article class="publication-entry" aria-labelledby="work-{{ forloop.index }}">
+    <h2 id="work-{{ forloop.index }}"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+    {% include publication-meta.html work=post %}
+    {{ post.excerpt | markdownify }}
+    {% include publication-links.html work=post %}
+  </article>
+{% endfor %}

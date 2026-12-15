@@ -1,8 +1,13 @@
 /* Read the public site total without exposing an analytics API key. */
-(() => {
+(async () => {
   const count = document.querySelector('#site-visit-count');
   if (!count) return;
-  fetch(`${count.dataset.site}/counter/TOTAL.json`)
-    .then(response => response.json())
-    .then(data => { count.textContent = data.count; });
+  try {
+    const response = await fetch(`${count.dataset.site}/counter/TOTAL.json`);
+    if (!response.ok) return;
+    const data = await response.json();
+    if (data.count != null) count.textContent = data.count;
+  } catch {
+    // Keep the placeholder if tracking is blocked or the site is offline.
+  }
 })();

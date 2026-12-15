@@ -17,7 +17,7 @@
 | 博客文章 | `_posts/` |
 | 生活动态 | `_news/`、`_pages/sections/news.html` |
 | 文章 / 出版物 | `_publications/` |
-| 教学 | `_teaching/` |
+| 教学 | `_data/teaching.yml` |
 | PDF 等下载文件 | `files/` |
 | 头像、主页图片、站点图标 | `images/` |
 
@@ -35,14 +35,14 @@ _pages/
 _posts/         # 博客正文，文件名格式 YYYY-MM-DD-title.md
 _news/          # News 动态，按 front matter 中的 date 倒序展示
 _publications/  # 文章与论文条目
-_teaching/      # 教学条目
+_data/teaching.yml      # 教学条目
 ```
 
 这些页面都使用固定的 `permalink`，整理源文件位置不会改变站点上的公开网址。
 
 ## 本地预览
 
-需要 Ruby 和 Bundler：
+使用 Ruby 和 Bundler 构建。当前 GitHub Pages 依赖包含旧版 Jekyll 和 Liquid。若 Ruby 4 报错缺少 `csv` 或 `tainted?`，请改用与该依赖组合兼容的 Ruby（如 Ruby 3.1）运行。
 
 ```bash
 bundle install
@@ -61,6 +61,27 @@ News 页面按日期展示 `_news/` 下的摘要卡片；点击卡片进入动�
 
 1. GoatCounter 站点地址已填写在 `_config.yml` 的 `visitor_stats.goatcounter_url`。如需更换站点，在新账号中启用网站上显示计数的选项，再更新此地址。计数不能补算启用前的访问。
 2. GitHub Discussions 已在本站仓库启用。为该仓库安装 [giscus GitHub App](https://github.com/apps/giscus)，然后将 `_config.yml` 的 `reader_comments.enabled` 改为 `true`。仓库与 Announcements 分类的标识已填好；评论按页面路径分别保存。
+
+## 本地回归检查
+
+在仓库根目录运行以下命令。链接检查使用 Python 3 标准库，不会请求外部网站。
+
+```bash
+bundle exec jekyll build
+python3 scripts/check_site.py
+git diff --check
+```
+
+脚本检查 `_site/` 的 HTML 链接、图片、脚本、样式表、站点地图和锚点。独立部署的高数小班课与外站需要单独验证。发现问题时按输出中的来源页和目标地址定位模板或内容，避免直接编辑 `_site/`。
+
+可选的布局测试需要 Node.js 20 以上版本和本机 Google Chrome。依赖安装在已忽略的 `local/` 中，不参与网站构建。
+
+```bash
+npm install --prefix local/qa --no-save playwright-core@1.66.0
+NODE_PATH="$PWD/local/qa/node_modules" node scripts/check_layout.cjs
+```
+
+脚本从磁盘加载构建结果，阻止第三方请求。对每个有语言选择器的页面，分别检查 320 px 简体中文、390 px 阿拉伯语、768 px 法语、1280 px 英语和 1440 px 繁体中文下的整页宽度、语言、文字方向、一级标题和脚本异常。公式和宽表允许在自身容器内滚动。键盘操作、深浅色对比、外部服务及实际设备体验仍需单独复核。
 
 ## 发布
 

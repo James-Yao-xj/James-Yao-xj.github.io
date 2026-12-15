@@ -1,0 +1,43 @@
+{% if site.posts.size == 0 %}
+  <section class="blog-empty" aria-labelledby="blog-empty-title">
+    <h2 id="blog-empty-title">暂时还没有博客文章</h2>
+    <div class="archive-actions">
+      <a href="{{ '/learning/school-note/' | relative_url }}">阅读课程笔记</a>
+      {% if site.news.size > 0 %}<a href="{{ '/news/' | relative_url }}">查看全部动态</a>{% endif %}
+    </div>
+  </section>
+{% else %}
+  <nav class="archive-actions" aria-label="博客归档">
+    <a href="{{ '/year-archive/' | relative_url }}"{% if page.archive_by == 'year' %} aria-current="page"{% endif %}>按年份浏览</a>
+    {% if site.categories.size > 0 %}<a href="{{ '/categories/' | relative_url }}"{% if page.archive_by == 'categories' %} aria-current="page"{% endif %}>Posts by Category</a>{% endif %}
+    {% if site.tags.size > 0 %}<a href="{{ '/tags/' | relative_url }}"{% if page.archive_by == 'tags' %} aria-current="page"{% endif %}>Posts by Tags</a>{% endif %}
+  </nav>
+  {% if page.archive_by == 'year' %}
+    {% assign groups = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% else %}
+    {% assign groups = site[page.archive_by] | sort %}
+  {% endif %}
+  {% for group in groups %}
+    {% if page.archive_by == 'year' %}
+      {% assign label = group.name %}
+      {% assign entries = group.items %}
+    {% else %}
+      {% assign label = group[0] %}
+      {% assign entries = group[1] %}
+    {% endif %}
+    <section class="blog-group">
+      <h2 id="{{ label | slugify }}">{{ label | escape }}</h2>
+      {% for post in entries %}
+        <article>
+          <time dir="ltr" datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+          <div>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+            {% if post.excerpt %}<p>{{ post.excerpt | strip_html | strip | truncate: 160 | escape }}</p>{% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% else %}
+    <p>暂无分组，请按年份浏览全部文章。</p>
+  {% endfor %}
+{% endif %}

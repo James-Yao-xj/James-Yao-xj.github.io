@@ -3,16 +3,25 @@ layout: single
 ---
 
 <div class="news-detail">
-  <p class="news-detail__back"><a href="{{ '/news/' | relative_url }}">← 返回动态列表</a></p>
+  <p class="news-detail__back"><a href="{{ '/news/' | relative_url }}#{{ page.slug | escape }}">← 返回动态列表</a></p>
   <p class="news-entry__meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.category %}<span>{{ page.category }}</span>{% endif %}</p>
   <div class="news-entry__body">{{ content }}</div>
-  {% if page.photos %}
+  {% if page.photos.size > 0 or page.image %}<p class="photo-hint">选择照片查看原图</p>{% endif %}
+  {% if page.photos.size > 0 %}
     <div class="news-gallery">
       {% for photo in page.photos %}
-        <figure><img src="{{ site.baseurl }}{{ photo.image }}" alt="{{ photo.alt | escape }}" loading="lazy"></figure>
+        <figure>
+          <a href="{{ photo.image | relative_url }}">
+            <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: page.title | escape }}" loading="lazy">
+          </a>
+        </figure>
       {% endfor %}
     </div>
   {% elsif page.image %}
-    <figure><img src="{{ site.baseurl }}{{ page.image }}" alt="{{ page.image_alt | escape }}" loading="lazy"></figure>
+    <figure>
+      <a href="{{ page.image | relative_url }}">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" loading="lazy">
+      </a>
+    </figure>
   {% endif %}
 </div>

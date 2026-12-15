@@ -11,7 +11,7 @@
   --accent-soft: #eef2f7;
   --muted: #6d6d64;
   --rule: #e4e0d3;
-  --gold: #9a7b2f;        /* sparse accent */
+  --gold: #795c17;        /* sparse accent */
   --link: #1d3a5f;
   --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
   --sans: -apple-system, "Segoe UI", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -31,6 +31,7 @@ body {
 }
 
 .page {
+  overflow-wrap: anywhere;
   max-width: 46rem;        /* comfortable reading measure */
   margin: 0 auto;
   padding: 3rem 1.5rem 5rem;
@@ -98,7 +99,7 @@ em { font-style: italic; }
 
 .def {
   background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
+  border-inline-start: 3px solid var(--accent);
   border-radius: 0 6px 6px 0;
   padding: 0.9rem 1.15rem;
   margin: 1.2em 0;
@@ -169,7 +170,7 @@ table {
   font-size: 0.95rem;
 }
 th, td {
-  text-align: left;
+  text-align: start;
   padding: 0.55rem 0.8rem;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
@@ -189,7 +190,7 @@ td:first-child { font-weight: 600; }
 blockquote {
   margin: 1.2em 0;
   padding: 0.2em 0 0.2em 1.1em;
-  border-left: 2px solid var(--accent);
+  border-inline-start: 2px solid var(--accent);
   color: #44423b;
   font-style: italic;
 }
@@ -224,7 +225,7 @@ blockquote {
   font-family: var(--sans);
   font-size: 0.9rem;
 }
-.toc ol { margin: 0.4rem 0 0; padding-left: 1.3rem; }
+.toc ol { margin: 0.4rem 0 0; padding-inline-start: 1.3rem; }
 .toc li { margin: 0.25rem 0; }
 .toc .toc__label {
   font-size: 0.72rem;
@@ -252,6 +253,27 @@ blockquote {
 .next li { margin: 0.35rem 0; }
 
 hr { border: none; border-top: 1px solid var(--rule); margin: 2em 0; }
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #19212b;
+    --ink: #edf2f8;
+    --accent: #a8d2ff;
+    --accent-soft: #27374a;
+    --muted: #bdc9d7;
+    --rule: #50647a;
+    --gold: #efca79;
+    --link: var(--accent);
+    --global-bg-color: var(--paper);
+    --global-text-color: var(--ink);
+    --global-footer-bg-color: var(--accent-soft);
+    --global-link-color: var(--link);
+  }
+  [data-theme="dark"] :is(.note, .keynum, .toc) { background: var(--accent-soft); }
+  [data-theme="dark"] :is(.lede, blockquote) { color: var(--ink); }
+  [data-theme="dark"] a { text-decoration-color: currentColor; }
+}
 
 /* ---------- print ---------- */
 

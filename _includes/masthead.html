@@ -1,4 +1,5 @@
 {% include base_path %}
+<a class="skip-link" href="#main">跳到正文</a>
 <header class="masthead">
   <nav class="site-navigation" aria-label="主导航">
     <a class="site-brand" href="{{ base_path }}/">{{ site.title }}</a>
@@ -20,6 +21,10 @@
       {% for link in site.data.navigation.main %}
         {% assign selected = false %}
         {% if page.url contains link.url and link.url != '/' %}{% assign selected = true %}{% endif %}
+        {% if page.collection == 'publications' and link.url == '/publications/' %}{% assign selected = true %}{% endif %}
+        {% if page.archive_by or page.collection == 'posts' %}
+          {% if link.url == '/year-archive/' %}{% assign selected = true %}{% else %}{% assign selected = false %}{% endif %}
+        {% endif %}
         <li><a href="{% unless link.url contains 'http' %}{{ base_path }}{% endunless %}{{ link.url }}"{% if selected %} aria-current="page"{% endif %}>{{ link.title }}<span aria-hidden="true">→</span></a></li>
       {% endfor %}
     </ul>

@@ -1,45 +1,69 @@
 /* Shared controls for navigation, theme selection, and course reading. */
 (() => {
   const root = document.documentElement;
-  const t = window.siteI18n.translate;
-  const themeButton = document.querySelector('#theme-toggle');
+  const t = window.siteI18n?.translate ?? (text => text);
+  const studyToolbar = document.querySelector('.study-toolbar');
+  const themeButton = document.querySelector('#theme-toggle') || document.createElement('button');
+  if (studyToolbar) {
+    themeButton.type = 'button';
+    themeButton.id = 'theme-toggle';
+    studyToolbar.append(themeButton);
+  }
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 
   /** Apply a theme and describe the next action on the theme button. */
   function applyTheme(theme) {
     if (theme === 'dark') root.dataset.theme = 'dark';
     else delete root.dataset.theme;
-    themeButton.setAttribute('aria-label', t(theme === 'dark' ? '切换为浅色主题' : '切换为深色主题'));
+    const label = t(theme === 'dark' ? '切换为浅色主题' : '切换为深色主题');
+    themeButton.setAttribute('aria-label', label);
+    if (studyToolbar) themeButton.textContent = label;
   }
 
-  const preference = localStorage.getItem('theme');
-  applyTheme(preference === 'dark' || (preference !== 'light' && systemTheme.matches) ? 'dark' : 'light');
+  let preference;
+  try { preference = localStorage.getItem('theme'); } catch (_) { /* Storage is optional. */ }
+  function syncTheme() {
+    applyTheme(preference === 'dark' || (preference !== 'light' && systemTheme.matches) ? 'dark' : 'light');
+  }
+  syncTheme();
   themeButton.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', next);
+    preference = next;
+    try { localStorage.setItem('theme', next); } catch (_) { /* Keep the in-page choice. */ }
     applyTheme(next);
   });
-  systemTheme.addEventListener('change', () => {
-    const saved = localStorage.getItem('theme');
-    if (saved !== 'light' && saved !== 'dark') applyTheme(systemTheme.matches ? 'dark' : 'light');
+  systemTheme.addEventListener('change', syncTheme);
+  window.addEventListener('storage', event => {
+    if (event.key !== 'theme' && event.key !== null) return;
+    preference = event.newValue;
+    syncTheme();
   });
+  document.addEventListener('site:language', syncTheme);
+  if (studyToolbar) return;
 
   const navigation = document.querySelector('.site-navigation');
   const menuButton = navigation.querySelector('.menu-toggle');
   const desktopNavigation = window.matchMedia('(min-width: 1280px)');
-  const pageRegions = document.querySelectorAll('#main, .page__footer');
+  const primaryLinks = navigation.querySelector('.primary-links');
 
   /** Keep menu visibility, focus access, and background scrolling in sync. */
   function setMenu(open) {
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', t(open ? '关闭导航菜单' : '打开导航菜单'));
     document.body.classList.toggle('navigation-open', open);
-    pageRegions.forEach(region => { region.inert = open; });
+    document.querySelectorAll('#main, .page__footer, .skip-link, .back-to-top')
+      .forEach(region => { region.inert = open; });
+    if (open) primaryLinks.querySelector('a')?.focus();
   }
 
   menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
   navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
-  desktopNavigation.addEventListener('change', () => setMenu(false));
+  desktopNavigation.addEventListener('change', event => {
+    const focused = document.activeElement;
+    setMenu(false);
+    if (!event.matches && primaryLinks.contains(focused)) menuButton.focus();
+    if (event.matches && focused === menuButton) primaryLinks.querySelector('a')?.focus();
+  });
   document.addEventListener('keydown', event => {
     if (menuButton.getAttribute('aria-expanded') !== 'true') return;
     if (event.key === 'Escape') {
@@ -61,9 +85,11 @@
   });
 
   document.addEventListener('site:language', () => {
-    applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
-    setMenu(menuButton.getAttribute('aria-expanded') === 'true');
+    menuButton.setAttribute('aria-label', t(menuButton.getAttribute('aria-expanded') === 'true' ? '关闭导航菜单' : '打开导航菜单'));
   });
+
+  root.classList.replace('no-js', 'js');
+  if (!window.siteI18n) document.querySelector('#site-language').hidden = true;
 
   const printButton = document.querySelector('[data-print-button]');
   if (printButton) printButton.addEventListener('click', () => window.print());
@@ -87,9 +113,9 @@
   note.before(languageNotice);
   document.addEventListener('site:language', () => {
     languageNotice.textContent = t('笔记正文保留原语言。');
-    body.querySelectorAll('.note-pagination, .note-source').forEach(element => { element.dir = root.dir; });
+    body.querySelectorAll('.note-pagination, .note-source').forEach(element => { element.dir = root.dir; element.lang = root.lang; });
   });
-  body.querySelectorAll('.note-pagination, .note-source').forEach(element => { element.dir = root.dir; });
+  body.querySelectorAll('.note-pagination, .note-source').forEach(element => { element.dir = root.dir; element.lang = root.lang; });
 
   // Reuse one outline so its links and state stay consistent at all widths.
   if (toc) {
@@ -97,6 +123,7 @@
     outline.className = 'note-outline';
     outline.setAttribute('aria-label', t('本页目录'));
     toc.querySelector('ul').dir = 'ltr';
+    toc.querySelector('ul').lang = body.lang;
     document.addEventListener('site:language', () => outline.setAttribute('aria-label', t('本页目录')));
     outline.append(toc);
     note.insertBefore(outline, body);
@@ -111,15 +138,41 @@
     const links = [...toc.querySelectorAll('a')];
     const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
     links.forEach((link, index) => link.classList.toggle('toc-subsection', headings[index].tagName === 'H3'));
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (!visible.length) return;
-      links.forEach((link, index) => {
-        if (headings[index] === visible[0].target) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }, { rootMargin: '-96px 0px -60% 0px' });
-    headings.forEach(heading => observer.observe(heading));
+    // Track the last heading above the reading line, even in long sections.
+    let current = -1;
+    let pending = false;
+    function updateSection() {
+      pending = false;
+      const line = navigation.getBoundingClientRect().bottom + 48;
+      let start = 0;
+      let end = headings.length;
+      while (start < end) {
+        const middle = Math.floor((start + end) / 2);
+        if (headings[middle].getBoundingClientRect().top <= line) start = middle + 1;
+        else end = middle;
+      }
+      const index = start - 1;
+      if (index === current) return;
+      links[current]?.removeAttribute('aria-current');
+      current = index;
+      const active = links[current];
+      if (!active) return;
+      active.setAttribute('aria-current', 'location');
+      if (!desktopReading.matches || outline.matches(':focus-within, :hover')) return;
+      const item = active.getBoundingClientRect();
+      const panel = outline.getBoundingClientRect();
+      if (item.top < panel.top || item.bottom > panel.bottom) {
+        outline.scrollTop += item.top - panel.top - panel.height / 3;
+      }
+    }
+    function scheduleSection() {
+      if (!pending) requestAnimationFrame(updateSection);
+      pending = true;
+    }
+    window.addEventListener('scroll', scheduleSection, { passive: true });
+    window.addEventListener('resize', scheduleSection);
+    window.addEventListener('load', scheduleSection);
+    scheduleSection();
   }
 
   const backToTop = document.createElement('a');

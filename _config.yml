@@ -7,7 +7,7 @@ title                    : "James Yao | 姚行健"
 title_separator          : "-"
 name                     : &name "Xingjian Yao (James Yao)"
 description              : &description "Computer Science student at Peking University"
-url                      : "https://James-Yao-xj.github.io"
+url                      : "https://james-yao-xj.github.io"
 baseurl                  : ""
 repository               : "James-Yao-xj/James-Yao-xj.github.io"
 
@@ -59,7 +59,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Social media default site image
+og_image                 : "Profile.png"
 og_description           :  # Social media default site image description
 # Analytics
 analytics:

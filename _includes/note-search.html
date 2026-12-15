@@ -1,0 +1,24 @@
+{% assign current_course = site.data.course_notes.courses | where: "url", page.url | first %}
+<div class="note-search" hidden role="search" aria-labelledby="note-search-label">
+  <label id="note-search-label" for="note-query">{% if current_course %}搜索本课程章节{% else %}搜索课程或章节{% endif %}</label>
+  <div class="note-search-controls">
+    <input type="search" id="note-query" dir="auto" aria-controls="note-results" autocomplete="off">
+    <button type="button" hidden>清除搜索</button>
+  </div>
+  <div role="status"></div>
+  <ul id="note-results" hidden>
+    {% for course in site.data.course_notes.courses %}
+      {% if current_course and current_course.slug != course.slug %}{% continue %}{% endif %}
+      {% for chapter in course.chapters %}
+        {% assign language = chapter.slug | split: '/' | first %}
+        <li data-keywords="{{ course.slug }} {{ course.title | escape }} {{ chapter.slug }} {{ chapter.title | escape }}">
+          <a href="{{ chapter.url | relative_url }}">
+            <strong>{{ chapter.title | escape }}</strong>
+            <small>{{ course.title | escape }}</small>
+            {% if language == 'zh' %}<small>中文笔记</small>{% elsif language == 'en' %}<small>英文笔记</small>{% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    {% endfor %}
+  </ul>
+</div>

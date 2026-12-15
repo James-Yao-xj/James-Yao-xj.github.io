@@ -1,6 +1,7 @@
 <script defer src="{{ base_path }}/assets/js/site-translations.js"></script>
 <script defer src="{{ base_path }}/assets/js/site-i18n.js"></script>
 <script defer src="{{ base_path }}/assets/js/site-ui.js"></script>
+{% if page.note_search or page.course_note == false %}<script defer src="{{ base_path }}/assets/js/note-search.js"></script>{% endif %}
 {% if site.reader_comments.enabled %}<script defer src="{{ base_path }}/assets/js/site-comments.js"></script>{% endif %}
 {% if site.visitor_stats.goatcounter_url %}
 <script data-goatcounter="{{ site.visitor_stats.goatcounter_url }}/count" async src="https://gc.zgo.at/count.js"></script>

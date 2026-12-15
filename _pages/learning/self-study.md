@@ -1,4 +1,5 @@
 ---
+description: "自主学习专题与参考资料，包含 Citadel Securities 求职准备课程和岗位速查表。"
 layout: single
 title: "SelfStudy"
 permalink: /learning/self-study/

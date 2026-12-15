@@ -1,6 +1,19 @@
 /* Interface and introduction copy: zh-Hans, en, zh-Hant, fr, ar. */
 window.siteTranslations = [
   // Shared navigation and site labels.
+  ["城堡证券是谁、做什么、靠什么赚钱", "What Citadel Securities does and how it earns money", "城堡證券是誰、做什麼、靠什麼賺錢", "Les activités et les revenus de Citadel Securities", "ما هي سيتادل سيكيوريتيز وكيف تحقق أرباحها؟"],
+  ["行业版图与主要对手", "Industry landscape and key competitors", "產業版圖與主要對手", "Le secteur et ses principaux concurrents", "القطاع وأبرز المنافسين"],
+  ["岗位全景与选择", "Roles and career choices", "職位概覽與選擇", "Métiers et choix de carrière", "الوظائف والخيارات المهنية"],
+  ["面试流程与行业趋势", "Interview process and industry trends", "面試流程與產業趨勢", "Déroulement des entretiens et tendances du secteur", "مراحل المقابلات واتجاهات القطاع"],
+  ["求职路线图速查", "Career roadmap at a glance", "求職路線圖速查", "Parcours de candidature en bref", "دليل سريع لمسار التوظيف"],
+  ["城堡证券", "Citadel Securities", "城堡證券", "Citadel Securities", "سيتادل سيكيوريتيز"],
+  ["求职准备课程", "Career preparation course", "求職準備課程", "Préparation au recrutement", "دورة الاستعداد للتوظيف"],
+  ["搜索课程或章节", "Search courses or chapters", "搜尋課程或章節", "Rechercher un cours ou un chapitre", "ابحث عن مقرر أو فصل"],
+  ["搜索本课程章节", "Search this course", "搜尋本課程章節", "Rechercher dans ce cours", "ابحث في هذا المقرر"],
+  ["清除搜索", "Clear search", "清除搜尋", "Effacer la recherche", "مسح البحث"],
+  ["没有匹配的笔记，请尝试更短的关键词。", "No notes found. Try a shorter search.", "找不到相符的筆記，請試試較短的關鍵字。", "Aucune note trouvée. Essayez un terme plus court.", "لم يتم العثور على ملاحظات. جرّب عبارة أقصر."],
+  ["匹配结果", "Results", "搜尋結果", "Résultats", "النتائج"],
+  ["跳到正文", "Skip to content", "跳到正文", "Aller au contenu", "انتقل إلى المحتوى"],
   [
     "研究与文章",
     "Publications",
@@ -276,15 +289,15 @@ window.siteTranslations = [
     "قد يهمك أيضاً"
   ],
   [
-    "未正式发表",
-    "No Official Journal",
-    "未正式發表",
-    "Non publié dans une revue",
-    "غير منشور في مجلة"
+    "法国史课程论文",
+    "French history course essay",
+    "法國史課程論文",
+    "Dissertation d’histoire de France",
+    "بحث مقرر التاريخ الفرنسي"
   ],
   [
     "2026 年数学建模竞赛",
-    "MCM_Competition_2026",
+    "2026 Mathematical Contest in Modeling",
     "2026 年數學建模競賽",
     "Concours de modélisation mathématique 2026",
     "مسابقة النمذجة الرياضية 2026"
@@ -324,7 +337,19 @@ window.siteTranslations = [
     "Pékin, Chine",
     "بكين، الصين"
   ],
+  ["阅读论文", "Read paper", "閱讀論文", "Lire le texte", "قراءة البحث"],
+  ["返回研究与文章", "Back to publications", "返回研究與文章", "Retour aux publications", "العودة إلى الأبحاث والمقالات"],
+  ["进入课程主页", "Open course homepage", "進入課程首頁", "Accéder au cours", "فتح الصفحة الرئيسية للمقرر"],
+  ["查看简历中的项目经历", "View selected projects in my CV", "查看履歷中的專案經歷", "Voir les projets de mon CV", "عرض المشاريع المختارة في سيرتي الذاتية"],
+  ["简历目录", "CV sections", "履歷目錄", "Rubriques du CV", "أقسام السيرة الذاتية"],
   // Projects and blog posts.
+  ["暂时还没有博客文章", "No blog posts yet", "暫時還沒有部落格文章", "Aucun article pour le moment", "لا توجد مقالات بعد"],
+  ["博客归档", "Blog archive", "部落格彙整", "Archives du blog", "أرشيف المدونة"],
+  ["按年份浏览", "Browse by year", "按年份瀏覽", "Par année", "تصفّح حسب السنة"],
+  ["暂无分组，请按年份浏览全部文章。", "No groups yet. Browse by year to see all posts.", "暫無分組，請按年份瀏覽全部文章。", "Aucun groupe. Retrouvez les articles par année.", "لا توجد مجموعات بعد. تصفّح حسب السنة لرؤية جميع المقالات."],
+  ["返回博客归档", "Back to the blog archive", "返回部落格彙整", "Retour aux archives du blog", "العودة إلى أرشيف المدونة"],
+  ["返回首页", "Back home", "返回首頁", "Retour à l’accueil", "العودة إلى الصفحة الرئيسية"],
+  ["选择照片查看原图", "Select a photo to view it at full size", "選擇照片查看原圖", "Sélectionnez une photo pour l’agrandir", "اختر صورة لعرضها بحجمها الكامل"],
   [
     "这里记录我的项目与实践。",
     "Here I share my projects and practical work.",
@@ -1828,40 +1853,42 @@ window.siteTranslations = [
     "الأعداد الطبيعية والتعريفات العودية"
   ],
   // Home page introductions and article descriptions.
+  ["James Yao · 北京", "姚行健 · Beijing", "James Yao · 北京", "姚行健 · Pékin", "جيمس ياو · بكين"],
+  ["首页", "Home", "首頁", "Accueil", "الرئيسية"],
   [
-    "欢迎来到 James Yao 的个人主页！",
-    "Welcome to James Yao's Website!",
-    "歡迎來到 James Yao 的個人首頁！",
-    "Bienvenue sur le site de James Yao !",
-    "مرحباً بكم في موقع جيمس ياو!"
+    "你好，我是姚行健。",
+    "Hi, I’m James Yao.",
+    "你好，我是姚行健。",
+    "Bonjour, je suis James Yao.",
+    "مرحباً، أنا جيمس ياو."
   ],
   [
-    "大家好，欢迎来到我的个人小站！我叫姚行健，也可以叫我 James，2007 年出生于中国四川成都，目前还是一名探索计算机科学的大学生。在这里，你可以了解我，以及我正在做的项目。我也计划在这里分享项目进展，虽然有些想法可能还需要几年才能实现。",
-    "Hello everyone, and welcome to my personal little corner of the web! You might not have heard of me before—and that’s okay—because I’m still a college student exploring the world of computer science. My name is 姚行健, and you can also call me James. I was born in 2007, and I’m from Chengdu, Sichuan Province, China. On this website, you’ll get to know me and the projects I’m working on. I also plan to share updates on my projects here—though that might be a few years down the road.",
-    "大家好，歡迎來到我的個人小站！我叫姚行健，也可以叫我 James，2007 年出生於中國四川成都，目前還是一名探索計算機科學的大學生。在這裡，你可以了解我，以及我正在做的專案。我也計畫在這裡分享專案進展，雖然有些想法可能還需要幾年才能實現。",
-    "Bonjour et bienvenue sur mon petit coin du Web ! Je m’appelle 姚行健, mais vous pouvez aussi m’appeler James. Né en 2007 à Chengdu, dans le Sichuan en Chine, je suis étudiant et j’explore encore le monde de l’informatique. Ce site vous permettra de me connaître et de découvrir mes projets. J’espère aussi y partager leur avancement, même si certaines idées demanderont encore quelques années.",
-    "مرحباً بكم في مساحتي الصغيرة على الويب! اسمي 姚行健، ويمكنكم أيضاً مناداتي جيمس. وُلدت عام 2007 في تشنغدو بمقاطعة سيتشوان في الصين، وما زلت طالباً جامعياً أستكشف عالم علوم الحاسوب. ستتعرّفون هنا إليّ وإلى المشاريع التي أعمل عليها. وأخطط أيضاً لمشاركة تقدمها، وإن كانت بعض الأفكار قد تحتاج إلى بضع سنوات."
+    "我来自成都，在北京大学读计算机科学，对人工智能很感兴趣。这里收录了我的课程笔记、教学资料和正在做的项目。",
+    "I’m a computer science student at Peking University, originally from Chengdu. I’m interested in AI, and this is where I share my course notes, teaching materials and projects.",
+    "我來自成都，在北京大學讀電腦科學，對人工智慧很感興趣。這裡收錄了我的課程筆記、教學資料和正在做的專案。",
+    "Originaire de Chengdu, j’étudie l’informatique à l’Université de Pékin et je m’intéresse à l’IA. Je partage ici mes notes de cours, mes supports pédagogiques et mes projets.",
+    "أنا من تشنغدو وأدرس علوم الحاسوب في جامعة بكين. أهتم بالذكاء الاصطناعي وأشارك هنا ملاحظاتي الدراسية ومواد التدريس ومشاريعي."
   ],
   [
-    "关于我，很高兴认识你！",
-    "So, here’s a little about me—nice to meet you!",
-    "關於我，很高興認識你！",
-    "Quelques mots sur moi, ravi de vous rencontrer !",
-    "نبذة عنّي، يسعدني التعرّف إليكم!"
+    "课余生活",
+    "Beyond the classroom",
+    "課餘生活",
+    "En dehors des cours",
+    "خارج قاعة الدرس"
   ],
   [
-    "我于 2025 年高中毕业，现在是一名计算机科学专业的大一学生。我知道大学里还有许多知识等待学习，也希望始终保持谦逊与好奇。如果你给我发邮件，我会很高兴，并尽快回复。你也可以浏览我的 ",
-    "I just graduated from high school in 2025, and I know there’s so much more to learn in college. I’m a freshman in Computer Science, and I’ll always stay humble and eager to learn new things. I’d be really happy if you emailed me—I’ll reply as soon as I can. You can also check out my ",
-    "我於 2025 年高中畢業，現在是一名計算機科學專業的大一學生。我知道大學裡還有許多知識等待學習，也希望始終保持謙遜與好奇。如果你寄信給我，我會很高興，並儘快回覆。你也可以瀏覽我的 ",
-    "J’ai terminé le lycée en 2025 et je suis en première année d’informatique. Je sais qu’il me reste beaucoup à apprendre à l’université et je souhaite garder humilité et curiosité. Je serai heureux de recevoir vos courriels et d’y répondre dès que possible. Vous pouvez aussi consulter mon ",
-    "أنهيت المرحلة الثانوية عام 2025، وأنا الآن طالب في السنة الأولى لعلوم الحاسوب. أعلم أن أمامي الكثير لأتعلّمه في الجامعة، وأحرص على التواضع والفضول. يسعدني استقبال رسائلكم الإلكترونية وسأرد عليها في أقرب وقت. يمكنكم أيضاً زيارة حسابي على "
+    "我出生于 2007 年，2025 年高中毕业。欢迎写信给我，聊聊你正在学的东西。",
+    "I was born in 2007 and finished high school in 2025. I’d love to hear about what you’re learning. Drop me an email anytime.",
+    "我出生於 2007 年，2025 年高中畢業。歡迎寫信給我，聊聊你正在學的東西。",
+    "Je suis né en 2007 et j’ai terminé le lycée en 2025. Écrivez-moi pour me raconter ce que vous apprenez en ce moment !",
+    "وُلدت عام 2007 وأنهيت الثانوية عام 2025. يسعدني أن تراسلني وتخبرني بما تتعلّمه."
   ],
   [
-    "，了解我的项目。目前大多数仓库是课程笔记，但我相信，随着时间推移，我会完成更多有趣的项目。",
-    " to see my projects. So far, most of my repos are just class notes, but I believe that over time, I’ll launch more and more interesting projects.",
-    "，了解我的專案。目前大多數儲存庫是課程筆記，但我相信，隨著時間推移，我會完成更多有趣的專案。",
-    " pour découvrir mes projets. Pour le moment, mes dépôts contiennent surtout des notes de cours, mais j’espère réaliser de plus en plus de projets intéressants.",
-    " للاطلاع على مشاريعي. تضم معظم مستودعاتي حالياً ملاحظات دراسية، لكنني آمل أن أنجز مع الوقت مشاريع أكثر إثارة للاهتمام."
+    "姚行健手持红色的 Hello 2026 春联",
+    "James Yao holding a red Hello 2026 banner",
+    "姚行健手持紅色的 Hello 2026 春聯",
+    "James Yao tenant une bannière rouge Hello 2026",
+    "جيمس ياو يحمل لافتة حمراء كُتب عليها Hello 2026"
   ],
   [
     "我的爱好很广泛，喜欢打羽毛球、网球和游泳，也喜欢学习社会科学、阅读哲学著作，最喜欢的思想家是弗里德里希·威廉·尼采。我会说中文和英语，目前正在学习法语和阿拉伯语。我希望结识来自世界各地的朋友，也相信计算机科学可以成为连接彼此的桥梁。",
@@ -1876,20 +1903,6 @@ window.siteTranslations = [
     "我也非常喜歡航空。閒暇時，我常到機場附近拍攝那些巨大的「鐵鳥」。成為飛行員曾經是我的夢想，我一直嚮往自由飛翔的感覺，儘管飛行員實際上也必須遵守嚴格的規則。那時的我還挺天真的！",
     "Je suis aussi passionné d’aviation. Pendant mon temps libre, je photographie souvent les avions près des aéroports. J’ai longtemps rêvé de devenir pilote et d’éprouver la liberté de voler, même si les pilotes doivent bien sûr suivre des règles strictes. J’étais assez naïf à l’époque !",
     "أنا أيضاً شغوف بالطيران. في وقت فراغي أذهب كثيراً إلى محيط المطارات لتصوير تلك «الطيور الحديدية» العملاقة. كان حلمي أن أصبح طياراً، وقد أحببت دائماً شعور التحليق بحرية، رغم أن الطيارين يلتزمون بالطبع بقواعد صارمة. كنت ساذجاً بعض الشيء آنذاك!"
-  ],
-  [
-    "我会继续慢慢完善这个小站。先放一张照片，作为简单的问候。谢谢你的来访！",
-    "I’ll keep working on making this page more beautiful over time. For now, here’s a photo as a small greeting. Thanks so much for visiting!",
-    "我會繼續慢慢完善這個小站。先放一張照片，作為簡單的問候。謝謝你的來訪！",
-    "Je continuerai à améliorer ce site au fil du temps. En attendant, voici une photo en guise de salut. Merci de votre visite !",
-    "سأواصل تحسين هذا الموقع مع الوقت. وإلى ذلك الحين، أترك لكم صورة تحيةً بسيطة. شكراً لزيارتكم!"
-  ],
-  [
-    "这是 James！",
-    "This is James!",
-    "這是 James！",
-    "C’est James !",
-    "هذا جيمس!"
   ],
   [
     "这是我和同学何子恒共同完成的论文。我们用了四天时间，估算将十万人从地球迁往月球所需的资源。文中数据来自 NASA 等官方网站，希望能帮助读者理解月球殖民的难度，也让我们意识到地球的珍贵，尽力保护我们的家园。",
@@ -2128,7 +2141,7 @@ window.siteTranslations = [
     "← Back to all updates",
     "← 返回動態列表",
     "← Retour aux actualités",
-    "← العودة إلى جميع الأخبار"
+    "→ العودة إلى جميع الأخبار"
   ],
   // Visitor count and reader comments.
   [
@@ -2176,6 +2189,7 @@ window.siteTranslationAliases = {
   "篇笔记": "{n} 篇笔记",
   "软件工程师/量化开发（SWE/QD）": "软件工程师 / 量化开发（SWE/QD）",
   "量化研究员（QR）深挖": "量化研究员（QR）",
+  "软件工程师 / 量化开发（SWE/QD）深挖": "软件工程师 / 量化开发（SWE/QD）",
   "软件工程师/量化开发（SWE/QD）深挖": "软件工程师 / 量化开发（SWE/QD）",
   "量化交易员（QT）深挖": "量化交易员（QT）",
   "做市机制：订单簿、价差与流动性": "做市机制"

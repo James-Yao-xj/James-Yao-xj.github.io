@@ -1,0 +1,10 @@
+{% assign work = include.work %}
+{% if work.paperurl or work.slidesurl or work.bibtexurl %}
+<div class="publication-links">
+  {% if work.paperurl %}
+    <a href="{{ work.paperurl | relative_url }}"><span>阅读论文</span> <bdi>PDF{% if work.paper_size %} · {{ work.paper_size }}{% endif %}</bdi></a>
+  {% endif %}
+  {% if work.slidesurl and work.slidesurl != work.paperurl %}<a href="{{ work.slidesurl | relative_url }}">Download Slides</a>{% endif %}
+  {% if work.bibtexurl %}<a href="{{ work.bibtexurl | relative_url }}">Download Bibtex</a>{% endif %}
+</div>
+{% endif %}
