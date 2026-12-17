@@ -2,7 +2,7 @@
     DEFAULT THEME - LIGHT VERSION
     ========================================================================== */
 /* Color codes used for the theme */
-$primary-color              : #2f7f93;
+$primary-color              : #23529a;
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
@@ -11,18 +11,18 @@ $lighter-gray               : mix(#fff, $gray, 90%);
 
 /* Color codes used for the site */
 $danger-color               : #ee5f5b;
-$info-color                 : #2f7f93;
+$info-color                 : #23529a;
 $notice-color               : #7a8288;
 $success-color              : #62c462;
 $warning-color              : #f89406;
 
 /* Other basic settings for the template */
-$border-radius              : 4px;
+$border-radius              : 0;
 $box-shadow                 : 0 1px 1px rgba(0, 0, 0, 0.125);
 $global-transition          : all 0.2s ease-in-out;
 $masthead-height            : 70px;
 $navicon-width              : 28px;
-$navicon-height             : 4px;
+$navicon-height             : 0;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
@@ -36,8 +36,8 @@ $sidebar-screen-min-width   : 1024px;
     --global-code-background-color      : #fafafa;
     --global-code-text-color            : #{$darker-gray};
     --global-fig-caption-color          : #515e65;
-    --global-link-color                 : #096379;
-    --global-link-color-hover           : #074655;
+    --global-link-color                 : #164da0;
+    --global-link-color-hover           : #10346f;
     --global-link-color-visited         : #46558a;
     --global-masthead-link-color        : #{$dark-gray};
     --global-masthead-link-color-hover  : #36444c;

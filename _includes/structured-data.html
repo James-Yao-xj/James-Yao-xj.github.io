@@ -1,0 +1,68 @@
+{% assign home_url = '/' | absolute_url %}
+{% assign person_id = home_url | append: '#person' %}
+{% assign website_id = home_url | append: '#website' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "author": {"@id": {{ person_id | jsonify }}}
+    },
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ site.name | jsonify }},
+      "alternateName": ["姚行健", "James Yao", "Xingjian Yao"],
+      "familyName": "Yao",
+      "givenName": "Xingjian",
+      "image": {{ site.author.avatar | prepend: '/images/' | absolute_url | jsonify }},
+      "knowsAbout": "Embodied navigation",
+      "affiliation": {"@type": "CollegeOrUniversity", "name": {{ site.author.employer | jsonify }}},
+      "sameAs": [{{ site.author.github | prepend: 'https://github.com/' | jsonify }}]
+    },
+    {
+      "@type": "{% if page.url == '/' %}ProfilePage{% elsif page.url == '/publications/' %}CollectionPage{% else %}WebPage{% endif %}",
+      "@id": {{ canonical_url | append: '#webpage' | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "name": {{ full_title | jsonify }},
+      "description": {{ seo_description | jsonify }},
+      "inLanguage": {{ seo_lang | jsonify }},
+      "isPartOf": {"@id": {{ website_id | jsonify }}},
+      {% if page.collection == 'publications' %}
+      "mainEntity": {
+        "@type": "CreativeWork",
+        "@id": {{ canonical_url | append: '#work' | jsonify }},
+        "name": {{ seo_title | jsonify }},
+        "genre": {{ page.venue | jsonify }},
+        "inLanguage": "en",
+        "author": [
+          {% for author in page.authors %}
+          {"@type": "Person", "name": {{ author | jsonify }}{% if author == site.author.name or author == 'Xingjian Yao' %}, "@id": {{ person_id | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ],
+        "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": {{ page.paperurl | absolute_url | jsonify }}}
+      }
+      {% elsif page.url == '/publications/' %}
+      {% assign works = site.publications | sort: 'date' | reverse %}
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {% for work in works %}
+          {"@type": "ListItem", "position": {{ forloop.index }}, "name": {{ work.title | jsonify }}, "url": {{ work.url | absolute_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }
+      {% elsif page.url == '/' or page.url == '/cv/' %}
+      "mainEntity": {"@id": {{ person_id | jsonify }}}
+      {% else %}
+      "author": {"@id": {{ person_id | jsonify }}}
+      {% endif %}
+    }
+  ]
+}
+</script>

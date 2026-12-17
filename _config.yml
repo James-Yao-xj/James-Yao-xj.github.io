@@ -5,8 +5,8 @@ locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "James Yao | 姚行健"
 title_separator          : "-"
-name                     : &name "Xingjian Yao (James Yao)"
-description              : &description "Computer Science student at Peking University"
+name                     : &name "Yao Xingjian"
+description              : &description "Computer Science undergraduate at Peking University studying embodied navigation"
 url                      : "https://james-yao-xj.github.io"
 baseurl                  : ""
 repository               : "James-Yao-xj/James-Yao-xj.github.io"
@@ -15,7 +15,8 @@ repository               : "James-Yao-xj/James-Yao-xj.github.io"
 author:
   avatar           : "Profile.png"
   name             : "姚行健 (James Yao)"
-  bio              : "北京大学 · 计算机科学 · AI"
+  bio              : "北京大学 · 计算机科学本科生"
+  research_focus   : "我主要研究具身智能中的导航问题。"
   location         : "Beijing, China."
   employer         : "Peking University"
   email            : "xingjian.yao@outlook.com" 
@@ -49,7 +50,7 @@ reader_comments:
 visitor_stats:
   goatcounter_url: "https://yaoxingjian.goatcounter.com"
 atom_feed:
-  hide                   : false     # change to true to hide the RSS feed in the footer
+  hide                   : true     # change to true to hide the RSS feed in the footer
   path                   : # blank (default) uses feed.xml
 
 # Social Sharing
@@ -71,6 +72,33 @@ include:
   - _pages
   - files
 exclude:
+  # Keep retired material in Git without deploying pages or attachments.
+  - _pages/sections/interests.html
+  - _pages/sections/publications.html
+  - _publications
+  - files/MCM_Final_Essay.pdf
+  - files/ResistanceInShadesOfGrey.pdf
+  - _pages/learning
+  - _pages/archives
+  - _posts
+  - _news
+  - assets/js/note-search.js
+  - assets/css/course-notes.css
+  - learning
+  - assets/course-notes
+  - assets/course-diagrams
+  # Sharing links use text labels. Leave unused icon libraries out of the build.
+  - assets/fonts
+  - assets/webfonts
+  - assets/css/academicons.css
+  - assets/css/icons.scss
+  - assets/css/language-control.css
+  - images/news
+  - images/HomePage.png
+  - images/HomePage-480.webp
+  - images/HomePage-960.webp
+  - files/WesternModernPhilosophy-CN.pdf
+  - files/WesternModernPhilosophy-EN.pdf
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -113,22 +141,12 @@ kramdown:
 
 # These settings control the types of collections used by the template
 collections:
-  news:
-    output: true
-    permalink: /news/:name/
   publications:
-    output: true
+    output: false
     permalink: /:collection/:path/
 
 # These settings control how pages and collections are included in the site
 defaults:
-  # _news
-  - scope:
-      path: ""
-      type: news
-    values:
-      layout: news
-      author_profile: true
   # _posts
   - scope:
       path: ""
@@ -170,7 +188,6 @@ timezone: Etc/UTC # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 # Plugins
 plugins:
-  - jekyll-feed
   - jekyll-gist
   - jekyll-paginate
   - jekyll-sitemap
@@ -179,7 +196,6 @@ plugins:
 
 # Mimic GitHub Pages with --safe
 whitelist:
-  - jekyll-feed
   - jekyll-gist
   - jekyll-paginate
   - jekyll-sitemap

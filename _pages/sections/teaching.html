@@ -1,16 +1,15 @@
 ---
 layout: archive
-title: "Teaching"
+title: "教学经历"
 permalink: /teaching/
 author_profile: true
-excerpt: "高等数学 C 小班课课程主页入口。"
+excerpt: 姚行健，北京大学政府管理学院高等数学 C 讲师。
 ---
 
-<div class="teaching-list">
+<div class="list-group list-group-flush academic-list">
   {% for course in site.data.teaching %}
-  <a class="teaching-card" href="{{ course.url }}">
-    <h2>{{ course.title | escape }}</h2>
-    <span class="text-action">进入课程主页 <span aria-hidden="true">↗</span></span>
-  </a>
+    <section class="list-group-item academic-entry">
+      <h2><a href="{{ course.url | escape }}" hreflang="zh-Hans">{{ course.title | escape }}</a></h2>
+    </section>
   {% endfor %}
 </div>

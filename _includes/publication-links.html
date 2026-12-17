@@ -1,8 +1,12 @@
 {% assign work = include.work %}
 {% if work.paperurl or work.slidesurl or work.bibtexurl %}
-<div class="publication-links">
+<div class="publication-links" lang="zh-Hans" data-ui-lang>
   {% if work.paperurl %}
-    <a href="{{ work.paperurl | relative_url }}"><span>阅读论文</span> <bdi>PDF{% if work.paper_size %} · {{ work.paper_size }}{% endif %}</bdi></a>
+    <a href="{{ work.paperurl | relative_url }}" type="application/pdf"{% if include.title_id %} aria-describedby="{{ include.title_id }}"{% endif %}>
+      <span>{% if work.paper_pages %}英文全文{% else %}阅读论文{% endif %}</span>
+      <bdi dir="ltr">PDF{% if work.paper_size %} · {{ work.paper_size }}{% endif %}</bdi>
+      {% if work.paper_pages %}<span class="paper-pages">{{ work.paper_pages }} 页</span>{% endif %}
+    </a>
   {% endif %}
   {% if work.slidesurl and work.slidesurl != work.paperurl %}<a href="{{ work.slidesurl | relative_url }}">Download Slides</a>{% endif %}
   {% if work.bibtexurl %}<a href="{{ work.bibtexurl | relative_url }}">Download Bibtex</a>{% endif %}

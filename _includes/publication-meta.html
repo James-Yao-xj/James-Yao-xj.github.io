@@ -1,5 +1,10 @@
 {% assign work = include.work %}
 <div class="publication-meta">
   {% if work.venue %}<span>{{ work.venue | escape }}</span>{% endif %}
-  {% if work.citation %}<bdi>{{ work.citation | escape }}</bdi>{% else %}<time datetime="{{ work.date | date: '%F' }}">{{ work.date | date: '%Y' }}</time>{% endif %}
+  <time dir="ltr" datetime="{{ work.date | date: '%Y-%m' }}">{{ work.date | date: '%Y.%m' }}</time>
+  {% if work.authors %}
+    <bdi dir="ltr">{{ work.authors | join: ', ' | escape }}</bdi>
+  {% elsif work.citation %}
+    <bdi>{{ work.citation | escape }}</bdi>
+  {% endif %}
 </div>

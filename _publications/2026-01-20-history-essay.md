@@ -1,19 +1,19 @@
 ---
 title: "Resistance in Shades of Grey"
 collection: publications
-category: manuscripts
+category: coursework
 permalink: /publication/2026-01-20-history-essay
-excerpt: 'This is the final essay of my French History course, discussing the Vichy Regime and the resistance of France in 1940-45.'
+description: "A French history essay on armed resistance, civilian aid and collaboration under German occupation and the Vichy regime, 1940–45."
+excerpt: "How did people in France respond to German occupation and the Vichy regime between 1940 and 1945? This essay uses a five-level framework to distinguish armed resistance, nonviolent assistance and collaboration."
 date: 2026-01-20
-venue: 'French history course essay'
+venue: 'Final essay for French History'
 paper_size: "284 KB"
 paperurl: '/files/ResistanceInShadesOfGrey.pdf'
-citation: 'Xingjian Yao. (2026).'
+authors: ["姚行健 (James Yao)"]
+subtitle: "The Complex Landscape of French Responses to Nazi Occupation and Vichy Regime, 1940–45"
+paper_pages: 8
 ---
 
-Though Vichy France was named after a town in the middle of France, this government gave up fighting against Nazi Germany and cooperated with them, providing numerous resources. However, during this period, inside the occupied zone and Vichy France, some organisations were still playing their part in fighting against their enemies. This article tries to answer the question: to what extent did the French population resist German occupation and Vichy Regime between 1940 and 1945, and how can we understand different levels of resistance and non-resistance?
-This essay argues that although a relatively small minority of French people engaged in
-armed resistance, a broader group supported them in non-violent ways or resisted specific
-Nazi and Vichy policies (especially against Jews), while the majority remained passive or
-even collaborated. Using a five-level typology, it shows that resistance cannot be measured
-only by weapons, but also by moral choices and everyday actions.
+How did people in France respond to German occupation and the Vichy regime between 1940 and 1945? This essay uses a five-level framework to distinguish armed resistance, nonviolent assistance and collaboration.
+
+The essay argues that only a minority took up arms. More people helped the resistance through nonviolent action or opposed Vichy policies targeting Jews. Counting armed actions alone overlooks those choices.

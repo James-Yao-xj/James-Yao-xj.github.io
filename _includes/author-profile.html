@@ -4,16 +4,19 @@
 {% else %}
   {% assign author = site.author %}
 {% endif %}
-<div class="profile-card" itemscope itemtype="https://schema.org/Person">
+<div class="profile-card">
   <a class="profile-avatar" href="{{ base_path }}/" aria-label="返回 James Yao 主页">
     <picture>
       {% if author.avatar == 'Profile.png' %}<source type="image/webp" srcset="{{ '/images/Profile-192.webp' | relative_url }}">{% endif %}
-      <img src="{% unless author.avatar contains '://' %}{{ base_path }}/images/{% endunless %}{{ author.avatar }}" alt="{{ author.name }}" width="96" height="96" fetchpriority="high" itemprop="image">
+      <img src="{% unless author.avatar contains '://' %}{{ base_path }}/images/{% endunless %}{{ author.avatar }}" alt="{{ author.name }}" width="96" height="96" fetchpriority="high">
     </picture>
   </a>
   <div class="profile-intro">
-    <h3 class="profile-name" itemprop="name">{{ author.name }}</h3>
-    <p class="profile-bio" itemprop="description">{{ author.bio }}</p>
+    <p class="profile-name"><strong><bdi>{{ author.name }}</bdi></strong></p>
+    <p class="profile-bio">{{ author.bio }}</p>
+    {% if author.github == site.author.github %}
+      <a class="profile-focus" href="{{ '/research/#navigation' | relative_url }}">具身智能导航</a>
+    {% endif %}
     {% include contact-links.html %}
   </div>
 </div>

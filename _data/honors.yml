@@ -1,0 +1,19 @@
+# Newest first. Keep IDs stable for direct links.
+- id: modeling
+  year: 2026
+  prize: 一等奖
+  prize_en: First Prize
+  title: 北京大学第 23 届“江泽涵杯”数学建模竞赛
+  title_en: 23rd Jiang Zehan Cup Mathematical Modeling Competition, Peking University
+- id: physics
+  year: 2025
+  prize: 二等奖
+  prize_en: Second Prize
+  title: 全国中学生物理竞赛（CPhO）
+  title_en: Chinese Physics Olympiad (CPhO)
+- id: mathematics
+  year: 2025
+  prize: 二等奖
+  prize_en: Second Prize
+  title: 全国高中数学联合竞赛
+  title_en: Chinese High School Mathematics League

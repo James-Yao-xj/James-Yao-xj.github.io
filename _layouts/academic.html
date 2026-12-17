@@ -1,0 +1,15 @@
+---
+layout: archive
+---
+<div class="list-group list-group-flush academic-list">
+  {% for entry in page.entries %}
+    <section class="list-group-item academic-entry" id="{{ entry.id }}">
+      {% if entry.meta %}<p class="academic-meta">{{ entry.meta | escape }}</p>{% endif %}
+      <h2>{{ entry.title | escape }}</h2>
+      {% if entry.detail %}<p>{{ entry.detail | escape }}</p>{% endif %}
+      {% if entry.coursework %}<p>{{ entry.coursework | escape }}</p>{% endif %}
+      {% if entry.url %}<a class="text-action" href="{{ entry.url | relative_url }}">{{ entry.link | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+    </section>
+  {% endfor %}
+</div>
+{{ content }}

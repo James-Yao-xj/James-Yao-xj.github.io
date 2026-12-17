@@ -1,23 +1,21 @@
-# 顶部导航。调整顺序或增删条目后，导航栏会同步更新。
-
+# The site name links to the introduction at /.
 main:
-  - title: "Publications"
-    url: /publications/
-
-  - title: "Teaching"
-    url: /teaching/    
-
-  - title: "Project"
+  - title: 教育经历
+    url: /education/
+  - title: 研究方向
+    url: /research/
+  - title: 个人项目
+    short_en: Projects
+    short_fr: Projets
     url: /project/
-    
-  - title: "Learning"
-    url: /learning/
-
-  - title: "News"
+  - title: 教学经历
+    url: /teaching/
+  - title: 实习经历
+    url: /internships/
+  - title: 荣誉奖项
+    url: /honors/
+  - title: 学术动态
+    short_en: News
     url: /news/
-
-  - title: "Blog Posts"
-    url: /year-archive/
-    
-  - title: "CV"
+  - title: 简历
     url: /cv/

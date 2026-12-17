@@ -1,0 +1,14 @@
+---
+layout: archive
+title: 实习经历
+permalink: /internships/
+excerpt: 姚行健的实习经历，包括天津云圣智能与心言集团。
+---
+<div class="list-group list-group-flush academic-list">
+{% for entry in site.data.internships %}
+<section class="list-group-item academic-entry" id="{{ entry.id }}">
+  <p class="academic-meta">{{ entry.period }}</p>
+  <h2>{{ entry.name }}</h2>
+</section>
+{% endfor %}
+</div>

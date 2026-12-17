@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "Publications"
+title: "学术论文"
 permalink: /publications/
 author_profile: true
 excerpt: "姚行健的课程论文与竞赛论文，附内容简介和 PDF 全文。"
@@ -11,10 +11,11 @@ excerpt: "姚行健的课程论文与竞赛论文，附内容简介和 PDF 全�
 {% endif %}
 {% assign works = site.publications | sort: 'date' | reverse %}
 {% for post in works %}
-  <article class="publication-entry" aria-labelledby="work-{{ forloop.index }}">
+  <article id="paper-{{ post.slug | slugify }}" class="publication-entry" aria-labelledby="work-{{ forloop.index }}">
     <h2 id="work-{{ forloop.index }}"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
     {% include publication-meta.html work=post %}
     {{ post.excerpt | markdownify }}
-    {% include publication-links.html work=post %}
+    {% capture title_id %}work-{{ forloop.index }}{% endcapture %}
+    {% include publication-links.html work=post title_id=title_id %}
   </article>
 {% endfor %}

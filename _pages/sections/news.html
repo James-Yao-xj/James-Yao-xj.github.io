@@ -1,38 +1,32 @@
 ---
-layout: single
-title: "News"
+layout: archive
+title: 学术动态
 permalink: /news/
-author_profile: true
-news_hero: true
-description: "学习与项目之外，这里记录校园生活、运动、摄影，以及值得留住的小事。"
+excerpt: 姚行健的会议投稿与入学记录。
+entries:
+  - id: cvpr-2027
+    month: "2026-11"
+    label: 论文投稿
+    title: CVPR 2027
+  - id: enrollment
+    month: "2025-09"
+    label: 教育经历
+    title: 进入北京大学信息科学技术学院学习
+    url: /education/#pku
 ---
 
-{% assign recent_news = site.news | sort: 'date' | reverse %}
-<section class="news-feed" aria-labelledby="news-feed-title">
-  <h2 id="news-feed-title">最新动态</h2>
-  {% if recent_news.size > 0 %}
-    <div class="news-feed__items">
-      {% for item in recent_news %}
-        {% assign cover = item.photos.first.image | default: item.image %}
-        <article class="news-card" id="{{ item.slug | escape }}" tabindex="-1">
-          <a class="news-card__link{% unless cover %} news-card__link--text{% endunless %}" href="{{ item.url | relative_url }}" aria-labelledby="news-title-{{ forloop.index }}">
-            {% if cover %}
-              <img class="news-card__cover" src="{{ cover | relative_url }}" alt=""{% unless forloop.first %} loading="lazy"{% endunless %}>
-            {% endif %}
-            <div class="news-card__content">
-              <p class="news-entry__meta"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y.%m.%d' }}</time>{% if item.category %}<span>{{ item.category }}</span>{% endif %}</p>
-              <h3 id="news-title-{{ forloop.index }}">{{ item.title | escape }}</h3>
-              <p class="news-card__summary">{{ item.summary | default: item.excerpt | strip_html | truncate: 100 | escape }}</p>
-              <span class="news-card__action">阅读全文 <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </article>
-      {% endfor %}
-    </div>
-  {% else %}
-    <div class="news-empty">
-      <p>这里暂时没有发布的动态。</p>
-      <a href="{{ '/' | relative_url }}">返回首页</a>
-    </div>
-  {% endif %}
-</section>
+<ol class="academic-timeline">
+  {% for entry in page.entries %}
+    <li id="{{ entry.id }}">
+      <time dir="ltr" datetime="{{ entry.month }}">{{ entry.month | replace: '-', '.' }}</time>
+      <div>
+        <p>{{ entry.label | escape }}</p>
+        {% if entry.url %}
+          <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+        {% else %}
+          <strong><bdi>{{ entry.title | escape }}</bdi></strong>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ol>

@@ -1,26 +1,21 @@
 ---
-layout: single
-title: "Project"
+layout: archive
+title: "个人项目"
 permalink: /project/
 author_profile: true
-excerpt: "个人项目与工具，记录学习管理方面的实践。"
+excerpt: "姚行健的个人项目，涵盖划词翻译、论文阅读、Typst 排版、讲义共读、互动小说和手机摄影，附公开仓库链接。"
 ---
 
+<div class="list-group list-group-flush academic-list">
 {% for project in site.data.projects %}
-<section class="project-entry" aria-labelledby="{{ project.id }}">
-  <p class="project-category">{{ project.category }}</p>
-  <h2 id="{{ project.id }}">{{ project.name }}</h2>
-  <p>{{ project.description }}</p>
-  <div class="project-actions">
-    {% if project.repository_public and project.repository %}
-      <a class="text-action" href="{{ project.repository }}">查看 GitHub 仓库 <span aria-hidden="true">↗</span></a>
-    {% elsif project.repository_public == false %}
-      <span class="project-status">源码暂未公开</span>
+<section class="list-group-item academic-entry project-entry" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
+  <header class="project-heading">
+    <h2 id="{{ project.id }}-title">{{ project.name | escape }}</h2>
+    {% if project.repository %}
+      <a href="{{ project.repository }}" aria-describedby="{{ project.id }}-title">{{ project.repository_label | default: 'GitHub' | escape }} <span aria-hidden="true">↗</span></a>
     {% endif %}
-    {% if project.homepage %}
-      <a class="text-action" href="{{ project.homepage }}">访问项目 <span aria-hidden="true">↗</span></a>
-    {% endif %}
-  </div>
+  </header>
+  <p>{{ project.description | escape }}</p>
 </section>
 {% endfor %}
-<a class="text-action" href="{{ '/cv/' | relative_url }}#en-projects">查看简历中的项目经历 <span aria-hidden="true">→</span></a>
+</div>

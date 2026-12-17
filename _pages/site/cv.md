@@ -2,8 +2,8 @@
 layout: cv-layout
 title: "CV"
 permalink: /cv/
-lang: zh
-excerpt: "姚行健的教育背景、项目经历、荣誉与技能，附中英文简历 PDF。"
+lang: en
+excerpt: "James Yao’s CV covers his studies at Peking University, interest in embodied navigation, internships, projects and awards. PDFs in English and Chinese."
 redirect_from:
   - /resume
 ---
@@ -11,8 +11,8 @@ redirect_from:
 <article class="resume" data-resume>
   <div class="resume-toolbar" role="group" aria-label="Resume tools">
     <div class="resume-actions">
-      <a class="resume-action" href="https://github.com/James-Yao-xj/MyCV/raw/main/ChineseResume/resume.pdf">中文 PDF</a>
-      <a class="resume-action" href="https://github.com/James-Yao-xj/MyCV/raw/main/EnglishResume/resume.pdf">English PDF</a>
+      <a class="resume-action" lang="zh-Hans" data-ui-lang href="{{ '/files/cv-zh.pdf' | relative_url }}" hreflang="zh-Hans" type="application/pdf" download>中文 PDF</a>
+      <a class="resume-action" href="{{ '/files/cv-en.pdf' | relative_url }}" hreflang="en" type="application/pdf" download>English PDF</a>
       <button class="resume-action" type="button" data-print-button>打印</button>
     </div>
   </div>
@@ -20,21 +20,21 @@ redirect_from:
   <div class="resume-sheet">
     <header class="resume-header">
       <p class="resume-kicker">Curriculum Vitae</p>
-      <h1>Yao Xingjian</h1>
-      <p class="resume-role">Computer Science Student · Peking University</p>
-      <address class="resume-contact">
-        <a href="tel:+8619827497049">+86 198 2749 7049</a>
-        <span aria-hidden="true">/</span>
-        <a href="mailto:2500013214@stu.pku.edu.cn">2500013214@stu.pku.edu.cn</a>
+      <h1>{{ site.name | escape }}</h1>
+      <p class="resume-role">Computer Science undergraduate · Peking University</p>
+      <p class="resume-focus"><a href="{{ '/research/#navigation' | relative_url }}">Embodied navigation</a></p>
+      <address class="resume-contact" dir="ltr">
+        <a href="mailto:{{ site.author.email | escape }}">{{ site.author.email | escape }}</a>
+        <a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a>
       </address>
     </header>
 
-    <nav class="resume-jumps" aria-label="简历目录">
+    <nav class="resume-jumps" aria-label="CV sections">
       <a href="#en-education">Education</a>
+      <a href="#en-internships">Internships</a>
       <a href="#en-projects">Selected Projects</a>
       <a href="#en-awards">Honors &amp; Awards</a>
       <a href="#en-skills">Skills</a>
-      <a href="#en-activities">Leadership &amp; Activities</a>
     </nav>
 
     <div>
@@ -50,10 +50,19 @@ redirect_from:
         </div>
       </section>
 
+      <section class="resume-section" aria-labelledby="en-internships">
+        <h2 id="en-internships">Internships</h2>
+        <dl class="award-list">
+          {% for entry in site.data.internships %}
+          <div><dt><a href="{{ '/internships/' | relative_url }}#{{ entry.id }}">{{ entry.name_en }}</a></dt><dd>{{ entry.period_en }}</dd></div>
+          {% endfor %}
+        </dl>
+      </section>
+
       <section class="resume-section" aria-labelledby="en-projects">
         <h2 id="en-projects">Selected Projects</h2>
         <div class="resume-entry">
-          <div class="resume-entry__head"><h3>AI-Assisted Mobile Photography · Innovation+ Workstation</h3><p>Team Lead</p></div>
+          <div class="resume-entry__head"><h3><a href="{{ '/project/#photography' | relative_url }}">AI-Assisted Mobile Photography · Innovation+ Workstation</a></h3><p>Team Lead</p></div>
           <p class="resume-entry__subtitle">Industry–university project with Xinyan Group and Peking University</p>
           <ul>
             <li>Exploring how large language models can guide everyday users to compose and capture more aesthetically effective photographs with a smartphone.</li>
@@ -61,7 +70,7 @@ redirect_from:
           </ul>
         </div>
         <div class="resume-entry">
-          <div class="resume-entry__head"><h3>Qianli Interactive Fiction Reading Platform</h3><p>Developer</p></div>
+          <div class="resume-entry__head"><h3><a href="{{ '/project/#qianli' | relative_url }}">Qianli Interactive Fiction Reading Platform</a></h3><p>Developer</p></div>
           <ul>
             <li>Developing an interactive reading platform that uses large language models to generate story content and adapt narrative branches to reader choices.</li>
             <li>Practised prompt engineering and evaluated the practical strengths and limitations of generative AI in long-form storytelling.</li>
@@ -72,35 +81,19 @@ redirect_from:
       <section class="resume-section" aria-labelledby="en-awards">
         <h2 id="en-awards">Honors &amp; Awards</h2>
         <dl class="award-list">
-          <div><dt><strong>First Prize</strong>, 23rd Jiang Zehan Cup Mathematical Modeling Competition, Peking University</dt><dd>2026</dd></div>
-          <div><dt><strong>Second Prize</strong>, Chinese Physics Olympiad (CPhO)</dt><dd>2025</dd></div>
-          <div><dt><strong>Second Prize</strong>, Chinese High School Mathematics League</dt><dd>2025</dd></div>
+          {% for award in site.data.honors %}
+          <div><dt><strong>{{ award.prize_en | escape }}</strong> · <span>{{ award.title_en | escape }}</span></dt><dd>{{ award.year }}</dd></div>
+          {% endfor %}
         </dl>
       </section>
 
       <section class="resume-section" aria-labelledby="en-skills">
         <h2 id="en-skills">Skills</h2>
         <div class="resume-columns">
-          <div><p><strong>Programming</strong> C++, Python</p><p><strong>Tools</strong> Git, GitHub</p></div>
+          <div><p><strong>Programming</strong> <bdi dir="ltr">C++, Python</bdi></p><p><strong>Tools</strong> <bdi dir="ltr">Git, GitHub</bdi></p></div>
           <div><p><strong>Languages</strong> Mandarin Chinese (native), English (fluent; TOEFL 110), French (learning)</p></div>
         </div>
       </section>
-
-      <section class="resume-section" aria-labelledby="en-activities">
-        <h2 id="en-activities">Leadership &amp; Activities</h2>
-        <ul>
-          <li><strong>Community service:</strong> Volunteer in the Peking University student service team.</li>
-          <li><strong>Athletics:</strong> Member of the School of Electronics Engineering and Computer Science badminton team; placed 5th in the Chengdu Badminton Ranking Tournament and 28th in the men’s division of the Yanqing Badaling Great Wall Trail Race.</li>
-          <li><strong>Interdisciplinary interests:</strong> Coursework in modern Western philosophy, French history, university Chinese, the history of absolutist France, and public speaking in English.</li>
-        </ul>
-      </section>
     </div>
   </div>
-
-  <p class="resume-source">
-    <span>Content adapted from</span>
-    <a href="https://github.com/James-Yao-xj/MyCV"><span>Typst resume source</span></a>
-  </p>
 </article>
-
-
