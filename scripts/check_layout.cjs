@@ -273,7 +273,10 @@ async function check(browser) {
     await mobile.setViewportSize({ width, height });
     for (const [, lang] of cases) {
       await mobile.goto(origin + '/project/?lang=' + lang);
-      await mobile.evaluate(() => window.scrollTo({ top: 360, behavior: 'instant' }));
+      const readingPosition = await mobile.evaluate(() => {
+        window.scrollTo({ top: 360, behavior: 'instant' });
+        return window.scrollY;
+      });
       await toggleMenu();
       const usable = await mobile.evaluate(() => {
         const links = [...document.querySelectorAll('.primary-links a')];
@@ -287,7 +290,7 @@ async function check(browser) {
       });
       if (!usable) errors.add('Touch targets ' + width + ' ' + lang);
       await toggleMenu();
-      if (!await mobile.evaluate(() => scrollY === 360 && !document.querySelector('#main').inert)) {
+      if (!await mobile.evaluate(y => scrollY === y && !document.querySelector('#main').inert, readingPosition)) {
         errors.add('Menu did not restore reading position ' + width + ' ' + lang);
       }
     }

@@ -3,21 +3,6 @@
   description: 用 Swift 和 AppKit 开发的 macOS 英语阅读工具。在网页或文档中选中英文，重按触控板即可在原文旁查看生词在句中的含义、整句释义和固定搭配。收藏的例句保存在本机，可导出为复习卡片。
   repository: https://github.com/James-Yao-xj/SelectEnglish
 
-- name: AIEssayReader
-  id: ai-essay-reader
-  description: 论文阅读器将 PDF 原页、提取的正文和问答并排显示。读者可以选中一段推导追问细节，也可以让模型概括全文或指出论证中的疑点。处理长论文时，程序按问题检索相关段落，并保留最近几轮对话。
-  repository: https://github.com/James-Yao-xj/AIEssayReader
-
-- name: GoodTypst
-  id: goodtypst
-  description: 为 DeepSeek Harness 开发的 Typst 排版插件，内置文章和幻灯片两套模板。用户可在对话中修改源文件并编译预览。插件会检查正文中的配色和分栏设置，标出与模板不一致的位置。
-  repository: https://github.com/James-Yao-xj/dsh-plugin-goodtypst
-
-- name: 讲义共读
-  id: handout
-  description: 让 DeepSeek Harness 跟随读者在讲义中的阅读位置。插件按页索引 PDF、按标题组织 Markdown，提问时只调取当前章节和相关段落。读者可以直接问「这一步是怎么推出来的」，无需反复粘贴原文。
-  repository: https://github.com/James-Yao-xj/dsh-plugin-handout
-
 - name: “千里”互动式小说阅读平台
   id: qianli
   description: 我参与开发了基于大语言模型的互动小说平台，读者的选择会改变后续情节。我在项目中尝试了不同的续写提示词。配套测试工具可以将情节提纲传给模型，便于对照不同版本的续写。
