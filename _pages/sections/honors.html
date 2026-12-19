@@ -2,12 +2,12 @@
 layout: archive
 title: 荣誉奖项
 permalink: /honors/
-excerpt: 姚行健的竞赛奖项，包括北京大学第 23 届“江泽涵杯”数学建模竞赛一等奖、全国中学生物理竞赛二等奖和全国高中数学联合竞赛二等奖。
+excerpt: 姚行健的荣誉奖项，包括北京大学校级三好学生、工商银行工银星辰奖学金（北京大学校级一等奖学金）、北京大学第 23 届“江泽涵杯”数学建模竞赛一等奖、全国中学生物理竞赛二等奖和全国高中数学联合竞赛二等奖。
 ---
 <div class="list-group list-group-flush academic-list honors-list">
   {% for award in site.data.honors %}
     <section class="list-group-item academic-entry" id="{{ award.id }}">
-      <p class="academic-meta"><time datetime="{{ award.year }}">{{ award.year }}</time> · <span>{{ award.prize | escape }}</span></p>
+      <p class="academic-meta"><time datetime="{{ award.year }}">{{ award.year }}</time>{% if award.prize %} · <span>{{ award.prize | escape }}</span>{% endif %}</p>
       <h2>{{ award.title | escape }}</h2>
     </section>
   {% endfor %}

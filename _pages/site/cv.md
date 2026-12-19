@@ -82,7 +82,7 @@ redirect_from:
         <h2 id="en-awards">Honors &amp; Awards</h2>
         <dl class="award-list">
           {% for award in site.data.honors %}
-          <div><dt><strong>{{ award.prize_en | escape }}</strong> · <span>{{ award.title_en | escape }}</span></dt><dd>{{ award.year }}</dd></div>
+          <div><dt>{% if award.prize_en %}<strong>{{ award.prize_en | escape }}</strong> · {% endif %}<span>{{ award.title_en | escape }}</span></dt><dd>{{ award.year }}</dd></div>
           {% endfor %}
         </dl>
       </section>

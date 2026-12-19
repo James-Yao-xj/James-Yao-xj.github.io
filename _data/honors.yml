@@ -1,4 +1,14 @@
 # Newest first. Keep IDs stable for direct links.
+- id: outstanding-student
+  year: 2026
+  title: 北京大学校级三好学生
+  title_en: Outstanding Student, Peking University
+- id: icbc-xingchen
+  year: 2026
+  prize: 北京大学校级一等奖学金
+  prize_en: First-Class University Scholarship, Peking University
+  title: 工商银行工银星辰奖学金
+  title_en: ICBC Xingchen Scholarship
 - id: modeling
   year: 2026
   prize: 一等奖

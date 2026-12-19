@@ -408,19 +408,19 @@ body {
     width: 100%;
     margin: 0;
     padding: 0;
-    line-height: 1.46;
+    line-height: 1.4;
   }
   .resume-sheet { padding: 0; border: 0; box-shadow: none; }
   .resume a { text-decoration: none; }
   .resume-header { padding: 0; }
   .resume-kicker { margin: 0 0 5pt; }
   .resume-role, .resume-focus { margin: 5pt 0; }
-  .resume-section { margin-top: 15pt; }
+  .resume-section { margin-top: 10pt; }
   .resume-section h2 { margin-bottom: 6pt; break-after: avoid; }
   .resume-entry, .award-list > div, .resume-columns { break-inside: avoid; }
-  .resume-entry + .resume-entry { margin-top: 9pt; }
+  .resume-entry + .resume-entry { margin-top: 7pt; }
   .resume-section ul { margin-top: 3pt; padding-inline-start: 15pt; }
-  .resume-section li { margin-block: 2pt; }
-  .award-list > div { padding-block: 2pt; }
+  .resume-section li { margin-block: 1pt; }
+  .award-list > div { padding-block: 1pt; }
   .resume-columns p + p { margin-top: 4pt; }
 }
