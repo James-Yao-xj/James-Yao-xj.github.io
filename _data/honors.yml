@@ -4,6 +4,7 @@
   title: 北京大学校级三好学生
   title_en: Outstanding Student, Peking University
 - id: icbc-xingchen
+  show_title_first: true
   year: 2026
   prize: 北京大学校级一等奖学金
   prize_en: First-Class University Scholarship, Peking University

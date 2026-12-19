@@ -6,9 +6,16 @@ excerpt: 姚行健的荣誉奖项，包括北京大学校级三好学生、工�
 ---
 <div class="list-group list-group-flush academic-list honors-list">
   {% for award in site.data.honors %}
+    {% if award.show_title_first %}
+      {% assign label = award.title %}
+      {% assign heading = award.prize %}
+    {% else %}
+      {% assign label = award.prize %}
+      {% assign heading = award.title %}
+    {% endif %}
     <section class="list-group-item academic-entry" id="{{ award.id }}">
-      <p class="academic-meta"><time datetime="{{ award.year }}">{{ award.year }}</time>{% if award.prize %} · <span>{{ award.prize | escape }}</span>{% endif %}</p>
-      <h2>{{ award.title | escape }}</h2>
+      <p class="academic-meta"><time datetime="{{ award.year }}">{{ award.year }}</time>{% if label %} · <span>{{ label | escape }}</span>{% endif %}</p>
+      <h2>{{ heading | escape }}</h2>
     </section>
   {% endfor %}
 </div>
